@@ -1,14 +1,45 @@
-<!doctype html>
+<!DOCTYPE html>
+<!--
+README
+How to run:
+1. Open this folder and start a simple static server (recommended):
+   python3 -m http.server 8000
+2. Visit http://localhost:8000 in a browser.
+   (You can also open index.html directly, but a local server is best.)
+
+Files:
+- index.html: structure + minimal UI overlay
+- style.css: visual style and layout
+- main.js: particle system, district behaviors, and interactions
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+  <title>DAEJEON FLOW / 대전의 흐름</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <main class="overlay" role="region" aria-label="Daejeon flow controls">
+    <h1>DAEJEON FLOW / 대전의 흐름</h1>
+
+    <label for="district">District</label>
+    <select id="district" aria-label="Choose district">
+      <option value="yuseong">Yuseong-gu (유성구)</option>
+      <option value="seo">Seo-gu (서구)</option>
+      <option value="jung">Jung-gu (중구)</option>
+    </select>
+
+    <p id="district-desc" class="desc"></p>
+
+    <label class="toggle" for="reduce-motion">
+      <input id="reduce-motion" type="checkbox" />
+      <span>Reduce motion</span>
+    </label>
+  </main>
+
+  <script src="main.js"></script>
 </body>
 </html>
